@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Virat Design & Construction</title>
+
+<meta name="description"
+content="Virat Design & Construction — Architecture, Construction & Interior Design.">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#071521;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+
+/* =========================
+   CUSTOM CURSOR
+========================= */
+
+.cursor{
+    width:14px;
+    height:14px;
+    position:fixed;
+    top:0;
+    left:0;
+    background:#ff8a00;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:99999;
+    transform:translate(-50%,-50%);
+    box-shadow:
+        0 0 15px #ff8a00,
+        0 0 35px rgba(255,138,0,.65);
+    transition:
+        width .2s ease,
+        height .2s ease,
+        background .2s ease;
+}
+
+.cursor-ring{
+    width:42px;
+    height:42px;
+    position:fixed;
+    top:0;
+    left:0;
+    border:1px solid rgba(255,138,0,.7);
+    border-radius:50%;
+    pointer-events:none;
+    z-index:99998;
+    transform:translate(-50%,-50%);
+    transition:transform .08s linear;
+}
+
+body.hovering .cursor{
+    width:24px;
+    height:24px;
+    background:#fff;
+}
+
+body.hovering .cursor-ring{
+    width:62px;
+    height:62px;
+    border-color:#ff8a00;
+}
+
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particle{
+    position:fixed;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:#ff8a00;
+    pointer-events:none;
+    z-index:9990;
+    animation:particleFade .8s ease forwards;
+    box-shadow:0 0 10px #ff8a00;
+}
+
+@keyframes particleFade{
+    0%{
+        opacity:1;
+        transform:scale(1) translate(0,0);
+    }
+    100%{
+        opacity:0;
+        transform:scale(.2) translate(
+            calc((var(--x)) * 1px),
+            calc((var(--y)) * 1px)
+        );
+    }
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    position:fixed;
+    top:18px;
+    left:50%;
+    transform:translateX(-50%);
+    width:92%;
+    max-width:1320px;
+    height:88px;
+    z-index:5000;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:12px 18px;
+
+    background:rgba(8,20,31,.76);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:22px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.3),
+        inset 0 1px rgba(255,255,255,.08);
+}
+
+.logo-box{
+    width:155px;
+    height:64px;
+    background:#fff;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:6px 15px;
+    overflow:hidden;
+}
+
+.logo-box img{
+    width:125px;
+    height:55px;
+    object-fit:contain;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:38px;
+}
+
+.nav-links a{
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:2px;
+    color:#dfe7ed;
+    position:relative;
+    transition:.3s;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    background:#ff8a00;
+    left:0;
+    bottom:-8px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#ff9d26;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.quote-btn{
+    border:1px solid #ff8a00;
+    padding:16px 22px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:1px;
+    color:#fff;
+    transition:.3s;
+}
+
+.quote-btn:hover{
+    background:#ff8a00;
+    color:#071521;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3,14,25,.97) 0%,
+            rgba(3,14,25,.78) 38%,
+            rgba(3,14,25,.28) 72%,
+            rgba(3,14,25,.35) 100%
+        ),
+        url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=90")
+        center/cover;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(
+            circle at 75% 45%,
+            rgba(255,138,0,.18),
+            transparent 25%
+        ),
+        linear-gradient(
+            transparent 70%,
+            #071521 100%
+        );
+    pointer-events:none;
+}
+
+.hero-content{
+    position:relative;
+    z-index:3;
+    width:92%;
+    max-width:1320px;
+    margin:auto;
+    padding-top:100px;
+}
+
+.hero-small{
+    color:#ff9219;
+    font-size:14px;
+    font-weight:900;
+    letter-spacing:5px;
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-size:clamp(55px,8vw,118px);
+    line-height:.88;
+    letter-spacing:-6px;
+    max-width:900px;
+    text-transform:uppercase;
+}
+
+.hero h1 span{
+    color:#ff8a00;
+}
+
+.hero-text{
+    margin-top:35px;
+    max-width:570px;
+    color:#c4d0d9;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.hero-buttons{
+    margin-top:35px;
+    display:flex;
+    gap:15px;
+}
+
+.btn{
+    padding:18px 27px;
+    border-radius:5px;
+    font-weight:900;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:#ff8a00;
+    color:#071521;
+}
+
+.btn-primary:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 35px rgba(255,138,0,.3);
+}
+
+.btn-outline{
+    border:1px solid rgba(255,255,255,.35);
+    color:#fff;
+}
+
+.btn-outline:hover{
+    border-color:#ff8a00;
+    color:#ff8a00;
+}
+
+
+/* =========================
+   FLOATING HERO CARD
+========================= */
+
+.hero-card{
+    position:absolute;
+    z-index:4;
+    right:6%;
+    bottom:9%;
+    width:300px;
+    padding:25px;
+
+    background:rgba(6,22,34,.72);
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:18px;
+
+    box-shadow:0 30px 80px rgba(0,0,0,.4);
+}
+
+.hero-card-line{
+    width:40px;
+    height:3px;
+    background:#ff8a00;
+    margin-bottom:18px;
+}
+
+.hero-card h3{
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.hero-card p{
+    color:#9eabb5;
+    line-height:1.5;
+    font-size:14px;
+}
+
+
+/* =========================
+   SECTION
+========================= */
+
+section{
+    padding:120px 7%;
+}
+
+.section-label{
+    color:#ff8a00;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:4px;
+    margin-bottom:18px;
+}
+
+.section-title{
+    font-size:clamp(42px,6vw,78px);
+    line-height:.95;
+    letter-spacing:-3px;
+    max-width:850px;
+}
+
+.section-title span{
+    color:#ff8a00;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about{
+    background:#f4f7f9;
+    color:#071521;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+.about-text{
+    margin-top:30px;
+    color:#5d6b75;
+    line-height:1.8;
+    font-size:17px;
+    max-width:600px;
+}
+
+.about-image{
+    height:520px;
+    border-radius:24px;
+    overflow:hidden;
+    position:relative;
+
+    background:
+        linear-gradient(
+            rgba(5,19,31,.12),
+            rgba(5,19,31,.4)
+        ),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85")
+        center/cover;
+}
+
+.about-image::before{
+    content:"VDC";
+    position:absolute;
+    right:25px;
+    bottom:15px;
+    font-size:110px;
+    font-weight:900;
+    color:rgba(255,255,255,.15);
+}
+
+
+/* =========================
+   SERVICES
+========================= */
+
+.services{
+    background:#071521;
+}
+
+.service-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.service{
+    min-height:280px;
+    padding:35px;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    background:linear-gradient(
+        145deg,
+        rgba(255,255,255,.07),
+        rgba(255,255,255,.02)
+    );
+    transition:.4s;
+}
+
+.service:hover{
+    transform:translateY(-10px);
+    border-color:rgba(255,138,0,.6);
+    box-shadow:0 30px 70px rgba(0,0,0,.25);
+}
+
+.service-number{
+    color:#ff8a00;
+    font-size:14px;
+    font-weight:900;
+}
+
+.service h3{
+    font-size:28px;
+    margin:55px 0 15px;
+}
+
+.service p{
+    color:#9dabb4;
+    line-height:1.7;
+}
+
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects{
+    background:#f4f7f9;
+    color:#071521;
+}
+
+.project-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.project{
+    position:relative;
+    height:470px;
+    border-radius:22px;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+.project img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.7s;
+}
+
+.project:hover img{
+    transform:scale(1.08);
+}
+
+.project-overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:35px;
+
+    background:linear-gradient(
+        transparent 30%,
+        rgba(3,13,22,.92)
+    );
+
+    color:#fff;
+}
+
+.project-overlay small{
+    color:#ff8a00;
+    font-weight:900;
+    letter-spacing:3px;
+    margin-bottom:8px;
+}
+
+.project-overlay h3{
+    font-size:35px;
+}
+
+
+/* =========================
+   STATS
+========================= */
+
+.stats{
+    background:#ff8a00;
+    color:#071521;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    padding-top:70px;
+    padding-bottom:70px;
+}
+
+.stat{
+    text-align:center;
+}
+
+.stat h2{
+    font-size:55px;
+    letter-spacing:-3px;
+}
+
+.stat p{
+    font-weight:900;
+    letter-spacing:2px;
+    font-size:12px;
+}
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact{
+    background:#f4f7f9;
+    color:#071521;
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+}
+
+.contact-info{
+    margin-top:40px;
+}
+
+.contact-item{
+    margin-bottom:30px;
+}
+
+.contact-item span{
+    display:block;
+    color:#ff8a00;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:3px;
+    margin-bottom:8px;
+}
+
+.contact-item strong{
+    font-size:22px;
+}
+
+.contact-card{
+    background:#071521;
+    color:#fff;
+    padding:45px;
+    border-radius:24px;
+    min-height:360px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    box-shadow:0 30px 80px rgba(0,0,0,.15);
+}
+
+.contact-card .label{
+    color:#ff8a00;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:4px;
+    margin-bottom:15px;
+}
+
+.contact-card h3{
+    font-size:38px;
+}
+
+.contact-card a{
+    color:#ff8a00;
+    margin-top:25px;
+    font-weight:900;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:#020a11;
+    padding:75px 7% 35px;
+    position:relative;
+    overflow:hidden;
+}
+
+.footer-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:40px;
+    padding-bottom:55px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.footer-logo{
+    width:170px;
+    background:#fff;
+    padding:10px;
+    border-radius:12px;
+}
+
+.footer-logo img{
+    width:100%;
+    height:65px;
+    object-fit:contain;
+}
+
+.footer-links{
+    display:flex;
+    gap:30px;
+    color:#8c9aa4;
+    font-size:13px;
+}
+
+.footer-links a:hover{
+    color:#ff8a00;
+}
+
+.footer-bottom{
+    padding-top:35px;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:20px;
+}
+
+.website{
+    color:#9ca8b0;
+    font-size:13px;
+    letter-spacing:1px;
+}
+
+.website span{
+    color:#ff8a00;
+}
+
+.copyright{
+    text-align:center;
+    color:#75818a;
+    font-size:13px;
+}
+
+.tagline{
+    text-align:right;
+    color:#75818a;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+
+/* =========================
+   VIRAT FY WATERMARK
+========================= */
+
+.creator{
+    margin-top:42px;
+    text-align:center;
+    position:relative;
+}
+
+.creator-line{
+    width:100px;
+    height:1px;
+    background:#ff8a00;
+    margin:0 auto 20px;
+}
+
+.creator-small{
+    font-size:11px;
+    color:#77848d;
+    letter-spacing:4px;
+    font-weight:800;
+}
+
+.creator-name{
+    margin-top:8px;
+    font-size:clamp(38px,6vw,76px);
+    font-weight:1000;
+    letter-spacing:7px;
+    color:#fff;
+    text-shadow:
+        0 0 25px rgba(255,138,0,.2);
+}
+
+.creator-name span{
+    color:#ff8a00;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    .navbar{
+        width:94%;
+        height:72px;
+    }
+
+    .logo-box{
+        width:105px;
+        height:50px;
+    }
+
+    .logo-box img{
+        width:85px;
+        height:42px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .quote-btn{
+        padding:12px 15px;
+        font-size:10px;
+    }
+
+    .hero{
+        min-height:900px;
+    }
+
+    .hero-content{
+        padding-top:160px;
+    }
+
+    .hero h1{
+        letter-spacing:-3px;
+    }
+
+    .hero-card{
+        display:none;
+    }
+
+    .about-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .service-grid{
+        grid-template-columns:1fr;
+    }
+
+    .project-grid{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .footer-top{
+        flex-direction:column;
+    }
+
+    .footer-bottom{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .website,
+    .tagline{
+        text-align:center;
+    }
+
+    .footer-links{
+        flex-wrap:wrap;
+    }
+}
+
+
+/* =========================
+   REDUCE MOTION
+========================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    *{
+        scroll-behavior:auto !important;
+        transition:none !important;
+        animation:none !important;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <a href="#home" class="logo-box">
+        <img src="images/logo.png" alt="Virat Design & Construction Logo">
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#services">SERVICES</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+
+    </nav>
+
+    <a href="#contact" class="quote-btn">
+        GET A QUOTE ↗
+    </a>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-small">
+            VIRAT DESIGN & CONSTRUCTION
+        </div>
+
+        <h1>
+            DESIGNING<br>
+            <span>SPACES.</span><br>
+            BUILDING<br>
+            DREAMS.
+        </h1>
+
+        <p class="hero-text">
+            Architecture, construction and interior design
+            crafted with precision, experience and purpose.
+            From concept to completion — we build spaces
+            that feel extraordinary.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#projects" class="btn btn-primary">
+                EXPLORE PROJECTS ↗
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                LET'S TALK
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-card">
+
+        <div class="hero-card-line"></div>
+
+        <h3>
+            Built Different.
+        </h3>
+
+        <p>
+            Premium architecture and construction
+            with a modern design-first approach.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="about" id="about">
+
+    <div class="about-grid">
+
+        <div>
+
+            <div class="section-label">
+                WHO WE ARE
+            </div>
+
+            <h2 class="section-title">
+                WE CREATE
+                <span>SPACES</span>
+                THAT LAST.
+            </h2>
+
+            <p class="about-text">
+
+                Virat Design & Construction brings together
+                architecture, construction and interior design
+                under one vision.
+
+                <br><br>
+
+                Every project is planned with attention to
+                proportion, materials, functionality and the
+                experience of the people who use the space.
+
+            </p>
+
+        </div>
+
+
+        <div class="about-image"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SERVICES
+========================= -->
+
+<section class="services" id="services">
+
+    <div class="section-label">
+        WHAT WE DO
+    </div>
+
+    <h2 class="section-title">
+        FROM IDEA<br>
+        TO <span>REALITY.</span>
+    </h2>
+
+
+    <div class="service-grid">
+
+        <div class="service">
+
+            <div class="service-number">01 /</div>
+
+            <h3>
+                Architecture
+            </h3>
+
+            <p>
+                Contemporary architecture designed around
+                space, light, function and identity.
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <div class="service-number">02 /</div>
+
+            <h3>
+                Construction
+            </h3>
+
+            <p>
+                Reliable execution with attention to
+                structure, materials and finishing.
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <div class="service-number">03 /</div>
+
+            <h3>
+                Interiors
+            </h3>
+
+            <p>
+                Sophisticated interiors that balance luxury,
+                comfort and everyday functionality.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PROJECTS
+========================= -->
+
+<section class="projects" id="projects">
+
+    <div class="section-label">
+        FEATURED PROJECTS
+    </div>
+
+    <h2 class="section-title">
+        BUILT WITH<br>
+        <span>CHARACTER.</span>
+    </h2>
+
+
+    <div class="project-grid">
+
+
+        <div class="project">
+
+            <img
+            src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1400&q=85"
+            alt="Luxury Modern Villa">
+
+            <div class="project-overlay">
+
+                <small>01 / RESIDENTIAL</small>
+
+                <h3>
+                    Luxury Modern Villa
+                </h3>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="project">
+
+            <img
+            src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1400&q=85"
+            alt="Contemporary Residence">
+
+            <div class="project-overlay">
+
+                <small>02 / RESIDENTIAL</small>
+
+                <h3>
+                    Contemporary Residence
+                </h3>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="project">
+
+            <img
+            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85"
+            alt="Skyline Villa">
+
+            <div class="project-overlay">
+
+                <small>03 / LUXURY</small>
+
+                <h3>
+                    Skyline Villa
+                </h3>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="project">
+
+            <img
+            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85"
+            alt="Modern Architecture">
+
+            <div class="project-overlay">
+
+                <small>04 / ARCHITECTURE</small>
+
+                <h3>
+                    Modern Architecture
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     STATS
+========================= -->
+
+<section class="stats">
+
+    <div class="stat">
+
+        <h2>10+</h2>
+        <p>PROJECTS</p>
+
+    </div>
+
+    <div class="stat">
+
+        <h2>5+</h2>
+        <p>YEARS EXPERIENCE</p>
+
+    </div>
+
+    <div class="stat">
+
+        <h2>100%</h2>
+        <p>DEDICATION</p>
+
+    </div>
+
+    <div class="stat">
+
+        <h2>∞</h2>
+        <p>POSSIBILITIES</p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section class="contact" id="contact">
+
+    <div class="contact-grid">
+
+        <div>
+
+            <div class="section-label">
+                GET IN TOUCH
+            </div>
+
+            <h2 class="section-title">
+                LET'S BUILD
+                <span>SOMETHING.</span>
+            </h2>
+
+
+            <div class="contact-info">
+
+                <div class="contact-item">
+
+                    <span>CALL</span>
+
+                    <strong>
+                        +91 9893599534
+                    </strong>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <span>EMAIL</span>
+
+                    <strong>
+                        viratdesignconstruction@gmail.com
+                    </strong>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <span>WEBSITE</span>
+
+                    <strong>
+                        viratdesigningconstruction.com
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <div class="label">
+                FOUNDER
+            </div>
+
+            <h3>
+                Ar. Bankat Patidar
+            </h3>
+
+            <a href="tel:+919893599534">
+                CALL NOW ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-top">
+
+        <img
+            src="images/logo.png"
+            alt="VDC Logo"
+            class="footer-logo"
+        >
+
+
+        <div class="footer-links">
+
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <div class="website">
+
+            WWW.
+            <span>VIRATDESIGNINGCONSTRUCTION.COM</span>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 Virat Design & Construction
+
+        </div>
+
+
+        <div class="tagline">
+
+            DESIGN • BUILD • DELIVER
+
+        </div>
+
+    </div>
+
+
+    <!-- BIG CREATOR WATERMARK -->
+
+    <div class="creator">
+
+        <div class="creator-line"></div>
+
+        <div class="creator-small">
+            CREATED & DESIGNED BY
+        </div>
+
+        <div class="creator-name">
+            VIRAT <span>FY</span>
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<script>
+
+/* =========================
+   CUSTOM CURSOR
+========================= */
+
+const cursor = document.querySelector(".cursor");
+const ring = document.querySelector(".cursor-ring");
+
+let mouseX = 0;
+let mouseY = 0;
+
+let ringX = 0;
+let ringY = 0;
+
+
+document.addEventListener("mousemove", function(e){
+
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    cursor.style.left = mouseX + "px";
+    cursor.style.top = mouseY + "px";
+
+});
+
+
+function animateRing(){
+
+    ringX += (mouseX - ringX) * 0.16;
+    ringY += (mouseY - ringY) * 0.16;
+
+    ring.style.left = ringX + "px";
+    ring.style.top = ringY + "px";
+
+    requestAnimationFrame(animateRing);
+}
+
+animateRing();
+
+
+/* =========================
+   HOVER EFFECT
+========================= */
+
+const hoverElements = document.querySelectorAll(
+    "a, button, .project, .service"
+);
+
+hoverElements.forEach(element => {
+
+    element.addEventListener("mouseenter", () => {
+        document.body.classList.add("hovering");
+    });
+
+    element.addEventListener("mouseleave", () => {
+        document.body.classList.remove("hovering");
+    });
+
+});
+
+
+/* =========================
+   CURSOR PARTICLES
+========================= */
+
+let lastParticle = 0;
+
+document.addEventListener("mousemove", function(e){
+
+    const now = Date.now();
+
+    if(now - lastParticle < 35){
+        return;
+    }
+
+    lastParticle = now;
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.style.left = e.clientX + "px";
+    particle.style.top = e.clientY + "px";
+
+    particle.style.setProperty(
+        "--x",
+        (Math.random() * 70 - 35).toFixed(0)
+    );
+
+    particle.style.setProperty(
+        "--y",
+        (Math.random() * 70 - 35).toFixed(0)
+    );
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => {
+
+        particle.remove();
+
+    },800);
+
+});
+
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const revealItems = document.querySelectorAll(
+    ".service, .project, .about-grid, .contact-grid"
+);
+
+const revealObserver = new IntersectionObserver(
+
+    entries => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting){
+
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold:0.12
+    }
+
+);
+
+
+revealItems.forEach(item => {
+
+    item.style.opacity = "0";
+    item.style.transform = "translateY(30px)";
+    item.style.transition = "opacity .8s ease, transform .8s ease";
+
+    revealObserver.observe(item);
+
+});
+
+
+/* =========================
+   CURRENT YEAR
+========================= */
+
+document.querySelector(".copyright").innerHTML =
+    "© " + new Date().getFullYear() +
+    " Virat Design & Construction";
+
+
+</script>
+
+</body>
+</html>
